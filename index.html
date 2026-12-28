@@ -7,9 +7,9 @@
   <title>Dual-screen games · ARMSX2</title>
   <meta name="description" content="Browse PlayStation 2 games with custom second-screen panels in ARMSX2. Compare screenshots and find your disc by title, region or serial number.">
   <link rel="icon" href="icon.webp">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script defer src="catalog.js"></script>
-  <script defer src="gallery.js"></script>
+  <script defer src="gallery.js?v=2"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -20,7 +20,6 @@
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
     <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
     <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2" stroke-width="2.4"/></symbol>
-    <symbol id="screens" viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="8" rx="1.5"/><rect x="3" y="14" width="18" height="8" rx="1.5"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="7.6"/><path d="m16.3 16.3 5 5"/></symbol>
@@ -37,21 +36,6 @@
   </header>
   <main class="wrap">
     <noscript>Enable JavaScript to search the game gallery or <a href="https://github.com/ARMSX2/ARMSX2/releases/tag/3.1">view the screenshots on GitHub</a>.</noscript>
-    <section class="feature" aria-label="Featured games" aria-roledescription="carousel">
-      <div class="intro">
-        <div class="eyebrow"><svg><use href="#screens"/></svg>Featured game</div>
-        <div aria-live="polite"><h2 id="featured-title"></h2><p id="description"></p></div>
-        <div class="navigation">
-          <button id="previous" class="round" aria-label="Previous featured game"><svg><use href="#left"/></svg></button>
-          <button id="next" class="round" aria-label="Next featured game"><svg><use href="#right"/></svg></button>
-          <div id="markers"></div>
-        </div>
-      </div>
-      <a id="compare" class="pair">
-        <figure><img id="primary" alt=""><figcaption>Main screen</figcaption></figure>
-        <figure><img id="secondary" alt=""><figcaption>Second screen</figcaption></figure>
-      </a>
-    </section>
     <section id="library" aria-labelledby="library-title">
       <div class="heading">
         <h2 id="library-title">Game library</h2>

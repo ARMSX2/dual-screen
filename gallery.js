@@ -1,31 +1,7 @@
 "use strict";
 
 const $ = id => document.getElementById(id);
-const byId = new Map(games.map(game => [game.id, game]));
 const bySerial = new Map(games.flatMap(game => game.discs.map(d => [d.serial, game])));
-const featured = ["sa1", "carbon", "okami", "ffx", "outrun"];
-let slide = 0;
-
-function showFeature(index) {
-  slide = (index + featured.length) % featured.length;
-  const game = byId.get(featured[slide]);
-  $("featured-title").textContent = game.title;
-  $("description").textContent = game.summary;
-  $("primary").src = "media/" + game.scenes[0].id + "-game.webp";
-  $("secondary").src = "media/" + game.scenes[0].id + "-panel.webp";
-  $("compare").href = "#" + game.discs[0].serial;
-  $("compare").setAttribute("aria-label", "View screenshots and discs for " + game.title);
-  [...$("markers").children].forEach((b, i) => b.setAttribute("aria-current", i === slide));
-}
-featured.forEach((id, index) => {
-  const button = document.createElement("button");
-  button.setAttribute("aria-label", "Show " + byId.get(id).title);
-  button.onclick = () => showFeature(index);
-  $("markers").append(button);
-});
-$("previous").onclick = () => showFeature(slide - 1);
-$("next").onclick = () => showFeature(slide + 1);
-showFeature(0);
 
 const query = $("query"), genre = $("genre"), region = $("region"), build = $("build");
 const cards = $("cards");
