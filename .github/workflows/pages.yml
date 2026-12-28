@@ -20,12 +20,10 @@ jobs:
         with:
           persist-credentials: false
       - name: Assemble the static site
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/releases/assets/960902552" -H 'Accept: application/octet-stream' > media.zip
-          echo "8ea2fddc1c41855d743a43836cf09555fd38682db7c1f84b26cfa9a5ba895be1  media.zip" | sha256sum -c -
-          unzip -q media.zip -d _site
+          curl -fsSL --retry 3 https://github.com/ARMSX2/dual-screen/releases/download/pages-2026-12-28/dual-screen.zip -o site.zip
+          echo "edda41713e04dd44cd3fa2255bc45093fb3a3649040f01a8034f0347c46f2e70  site.zip" | sha256sum -c -
+          unzip -q site.zip 'media/*.webp' icon.webp Inter-Variable.ttf Inter-OFL.txt -d _site
           cp index.html style.css gallery.js catalog.js _site/
       - uses: actions/upload-pages-artifact@v4
         with:
