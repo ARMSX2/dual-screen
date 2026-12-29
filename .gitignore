@@ -4,3 +4,4 @@
 /Inter-OFL.txt
 /*.zip
 /_site/
+__pycache__/
