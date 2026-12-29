@@ -5,6 +5,7 @@
 Search by game, disc serial or program checksum. Choose **3.1** to see the discs supported in the [3.1 release](https://github.com/ARMSX2/ARMSX2/releases/tag/3.1). **After 3.1** shows the additional versions supported by the [emulator](https://github.com/ARMSX2/ARMSX2) since that release.
 
 - Open a game to see its screenshots, regions, disc serials and program checksums. Select a screenshot to enlarge it.
+- Some entries show a panel preview with sample values. In gameplay, the panel can also display artwork from your game.
 - Use the arrow keys to switch scenes and Escape to close the viewer.
 - Share a link using a disc serial, for example [Gran Turismo 4](https://armsx2.github.io/dual-screen/#SCUS-97328).
 - On a dual-screen device, pause the game and select **Features → Second Screen**. RetroAchievements Hardcore mode disables game panels.

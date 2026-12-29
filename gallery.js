@@ -12,7 +12,10 @@ const aliases = {
   dragon: "DQ8 Dragon Quest 8", god1: "GOW", god: "GOW2 God of War 2",
   p4: "Shin Megami Tensei Persona 4", dds2: "Shin Megami Tensei Digital Devil Saga 2",
   ug1: "NFSU", ug2: "NFSU2", mw: "NFSMW", carbon: "NFSC", re4: "RE4",
-  kh: "KH", kh2: "KH2 Kingdom Hearts 2", driv3r: "Driver 3", ratchet: "Ratchet and Clank 3"
+  kh: "KH", kh2: "KH2 Kingdom Hearts 2", driv3r: "Driver 3", ratchet: "Ratchet and Clank 3",
+  tenkaichi3: "DBZ BT3 DBZBT3", budokai3: "DBZ B3 DBZB3", tekkentag: "TTT", tekken4j: "TK4",
+  pain: "WWE HCTP", hp2: "NFSHP2", gh3: "Guitar Hero 3", warrior: "POP WW POPWW",
+  panda: "DreamWorks Kung Fu Panda", cortex: "Crash Bandicoot 4", race: "B3T"
 };
 const builds = {release: "3.1", later: "After 3.1"};
 const regions = {US: "USA", EU: "Europe", JP: "Japan", KR: "Korea"};
@@ -40,7 +43,7 @@ function card(game, discs) {
   link.href = "#" + discs[0].serial;
   const title = document.createElement("h3");
   title.textContent = game.title;
-  if (discs.length === 1 && ["SCUS-97401", "SCES-50917", "SLES-53825"].includes(discs[0].serial)) {
+  if (discs.length === 1 && ["SCUS-97401", "SCES-50917", "SLES-53825", "SLPS-25815"].includes(discs[0].serial)) {
     title.textContent = discs[0].edition;
   }
   const image = new Image(480, 360);
@@ -122,13 +125,14 @@ function showScene(n) {
   pair.replaceChildren();
   pair.classList.toggle("single", !!shot.panelOnly);
   for (const side of shot.panelOnly ? ["panel"] : ["game", "panel"]) {
-    const label = side === "game" ? "Main screen" : "Second screen";
+    const label = shot.preview ? shot.caption : side === "game" ? "Main screen" : "Second screen";
     const button = document.createElement("button");
     button.setAttribute("aria-label", "Enlarge " + label.toLowerCase());
     const img = new Image();
     img.alt = active.title + " · " + label + (shot.panelOnly ? "" : " · " + shot.caption);
     img.src = "media/" + shot.id + "-" + side + ".webp";
-    button.innerHTML = '<span>' + label + '<svg><use href="#expand"/></svg></span>';
+    button.innerHTML = '<span><svg><use href="#expand"/></svg></span>';
+    button.firstChild.prepend(label);
     button.prepend(img);
     button.onclick = () => {
       zoom.querySelector("img").src = img.src;
@@ -137,7 +141,7 @@ function showScene(n) {
     };
     pair.append(button);
   }
-  $("scene").textContent = shot.caption + "  ·  " + (sceneIndex + 1) + " / " + scenes.length;
+  $("scene").textContent = (shot.preview ? "" : shot.caption + "  ·  ") + (sceneIndex + 1) + " / " + scenes.length;
   $("scene").parentElement.hidden = scenes.length < 2;
 }
 $("back").onclick = () => showScene(sceneIndex - 1);
@@ -169,7 +173,8 @@ function showGame() {
       $("discs").append(row);
     }
   }
-  showScene(0);
+  const original = build.value === "release" ? game.scenes.findIndex(s => !s.preview) : 0;
+  showScene(Math.max(0, original));
   details.showModal();
   details.scrollTop = 0;
 }
