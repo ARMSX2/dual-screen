@@ -7,12 +7,14 @@
   <title>Dual-screen games · ARMSX2</title>
   <meta name="description" content="Browse PlayStation 2 games with custom second-screen panels in ARMSX2. Compare screenshots and find your disc by title, region or serial number.">
   <link rel="icon" href="icon.webp">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script defer src="catalog.js?v=3"></script>
-  <script defer src="gallery.js?v=3"></script>
+  <script defer src="gallery.js?v=4"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
     <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
     <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
@@ -30,12 +32,13 @@
     <nav class="wrap">
       <a class="brand" href="https://armsx2.net/"><img src="icon.webp" width="38" height="38" alt="">ARMSX2</a>
       <h1>Dual-screen games</h1>
-      <button id="help"><svg><use href="#book"/></svg>Setup guide</button>
+      <button id="help" aria-label="Setup guide"><svg><use href="#book"/></svg><span>Setup<span class="long"> guide</span></span></button>
+      <a class="kit-link" href="#panel-kit" aria-haspopup="dialog"><svg><use href="#code"/></svg>Panel kit</a>
       <a class="github" href="https://github.com/ARMSX2/ARMSX2" aria-label="ARMSX2 on GitHub"><svg><use href="#github"/></svg><span>GitHub</span><svg><use href="#arrow"/></svg></a>
     </nav>
   </header>
   <main class="wrap">
-    <noscript>Enable JavaScript to search the game gallery or <a href="https://github.com/ARMSX2/ARMSX2/releases/tag/3.1">view the screenshots on GitHub</a>.</noscript>
+    <noscript>Enable JavaScript to search the game gallery or <a href="https://github.com/ARMSX2/ARMSX2/releases/tag/3.1">view the screenshots on GitHub</a>. Contributors can <a class="link" href="armsx2-panel-kit.zip" download>download the panel kit</a>.</noscript>
     <section id="library" aria-labelledby="library-title">
       <div class="heading">
         <h2 id="library-title">Game library</h2>
@@ -56,7 +59,12 @@
         </div>
       </div>
       <div id="cards"></div>
-      <div id="empty" hidden><h3>No matching games</h3><p>Check the disc serial or try a different region or version.</p><button class="link">Show all games</button></div>
+      <div id="empty" hidden>
+        <h3>No matching games</h3>
+        <p>Check the disc serial or try a different region or version.</p>
+        <button class="link">Show all games</button>
+        <a class="link kit-link" href="#panel-kit" aria-haspopup="dialog">Build a panel</a>
+      </div>
     </section>
     <footer>
       <span>ARMSX2 for Android · <a href="https://github.com/ARMSX2/ARMSX2/releases/tag/3.1">3.1 release</a> and <a id="source">later builds</a></span>
@@ -83,6 +91,20 @@
   <dialog id="zoom" aria-label="Full-size screenshot">
     <button class="round dismiss" aria-label="Close full-size screenshot" autofocus><svg><use href="#close"/></svg></button>
     <img alt="">
+  </dialog>
+  <dialog id="kit" aria-labelledby="kit-title">
+    <div class="dialog-body">
+      <button class="round dismiss" aria-label="Close panel kit" autofocus><svg><use href="#close"/></svg></button>
+      <div class="eyebrow">For contributors</div>
+      <h2 id="kit-title">Build a game panel</h2>
+      <p>Add a game or support another disc revision. The kit includes a guide and a local MCP server for inspecting a running game on Android.</p>
+      <a class="download" href="armsx2-panel-kit.zip" download><svg><use href="#download"/></svg>Download panel kit (ZIP)</a>
+      <p>Start with <b>README.md</b> in the ZIP. You’ll need the ARMSX2 source, your own game and an Android device. Android can simulate a second screen.</p>
+      <h3>Read on GitHub</h3>
+      <a class="link" href="https://github.com/ARMSX2/dual-screen/blob/main/panel-kit/README.md">Write and test a panel <svg><use href="#arrow"/></svg></a>
+      <a class="link" href="https://github.com/ARMSX2/dual-screen/blob/main/panel-kit/FONTS.md">Use the game’s lettering <svg><use href="#arrow"/></svg></a>
+      <a class="link" href="https://github.com/ARMSX2/dual-screen/blob/main/panel-kit/MCP.md">Connect the MCP debugger <svg><use href="#arrow"/></svg></a>
+    </div>
   </dialog>
   <dialog id="guide" aria-labelledby="setup">
     <div class="dialog-body">

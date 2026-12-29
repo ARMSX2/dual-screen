@@ -25,6 +25,7 @@ jobs:
           echo "78c9a85e1235467f40d9c6966b71e3d5d5e61d2c4feac37dfb2d4ddd85a2b5f7  site.zip" | sha256sum -c -
           unzip -q site.zip 'media/*.webp' icon.webp Inter-Variable.ttf Inter-OFL.txt -d _site
           cp index.html style.css gallery.js catalog.js _site/
+          bash package-kit.sh _site/armsx2-panel-kit.zip
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

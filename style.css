@@ -42,10 +42,11 @@ nav { height: 74px; display: flex; align-items: center; gap: 24px; font-size: 14
 .brand { font-size: 21px; letter-spacing: -.8px; font-weight: 820; gap: 10px }
 .brand img { border-radius: 10px; border: 1px solid #2f4262 }
 h1 { margin-right: auto; color: #c2cad7; font-size: 15px; font-weight: 500; border-left: 1px solid #343a45; padding-left: 24px }
-.github, #help { color: #cad3df }
+.github, nav button, nav .kit-link { color: #cad3df; white-space: nowrap }
+nav button, nav .kit-link { min-height: 44px }
 .github { padding: 8px 14px; border-radius: 9px; border: 1px solid #303949; background: var(--surface) }
 .github svg:last-child { width: 14px; height: 14px; color: var(--muted) }
-#help:hover, nav a:hover, footer a:hover, .link { color: var(--accent) }
+nav button:hover, nav a:hover, footer a:hover, .link { color: var(--accent) }
 .link:hover { text-decoration: underline; text-underline-offset: 4px }
 #library { margin-top: clamp(20px, 3vw, 32px) }
 .eyebrow, #screenshots button span {
@@ -129,6 +130,7 @@ input:focus + kbd, input:not(:placeholder-shown) + kbd { display: none }
 .list .open { position: static }
 #empty { padding: 65px 10px; text-align: center }
 #empty p { color: var(--muted); margin: 8px 0 20px }
+#empty .kit-link { margin-left: 22px }
 footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--edge); margin-top: 40px; padding: 22px 0 34px; color: var(--muted); font-size: 13px }
 footer a { color: #d2ddeb }
 html:has(dialog[open]) { overflow: hidden }
@@ -154,7 +156,15 @@ dialog h3 { margin: 20px 0 8px; font-size: 16px; font-weight: 630 }
 .note { margin-top: 6px; max-width: none }
 #zoom { width: fit-content; max-width: 98vw; max-height: 98dvh; background: #070a10 }
 #zoom img { display: block; max-width: 100%; max-height: 97dvh; object-fit: contain }
-#guide { width: min(94%, 545px) }
+#guide, #kit { width: min(94%, 545px) }
+#kit .download {
+  display: inline-flex; gap: 9px; align-items: center; margin: 20px 0;
+  padding: 12px 18px; border-radius: 9px; background: var(--accent);
+  color: var(--bg); font-weight: 670; font-size: 14px;
+}
+#kit .download:hover { background: #a1e6ff }
+#kit .link { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--edge); font-size: 14px }
+#kit .link svg { width: 15px }
 #guide ol { padding-left: 21px; color: #d2deed; margin: 24px 0 }
 #guide li { padding-left: 5px; margin-block: 14px }
 #guide li::marker { color: var(--accent); font-weight: 650 }
@@ -176,10 +186,15 @@ dialog h3 { margin: 20px 0 8px; font-size: 16px; font-weight: 630 }
   .disc code { grid-row: 2; grid-column: 1/3 }
   .disc .version { grid-column: 3; grid-row: 1 }
 }
-@media (max-width: 740px) {
-  #cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+@media (max-width: 800px) {
   .github { padding: 9px }
   .github span, .github svg:last-child { display: none }
+}
+@media (max-width: 740px) {
+  #cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+}
+@media (max-width: 680px) {
+  nav button svg, nav .kit-link svg, #help .long { display: none }
 }
 @media (max-width: 580px) {
   .wrap { width: calc(100% - 30px) }
@@ -188,7 +203,6 @@ dialog h3 { margin: 20px 0 8px; font-size: 16px; font-weight: 630 }
   .brand img { width: 36px; height: 36px; position: relative; top: 5px }
   h1 { position: absolute; font-size: 11px; border: 0; padding: 0; margin: 29px 0 0 44px; color: var(--muted) }
   #help { margin-left: auto; gap: 5px }
-  #help svg { width: 16px }
   .github { border: 0; background: none; padding-inline: 3px }
   .eyebrow { font-size: 10px; letter-spacing: 1.1px; gap: 6px }
   kbd { display: none }
@@ -233,6 +247,6 @@ dialog h3 { margin: 20px 0 8px; font-size: 16px; font-weight: 630 }
   .tools select { font-size: 11px }
   .info { padding: 9px 6px }
   .serial { font-size: 10px }
-  #help svg { display: none }
+  nav { gap: 9px; font-size: 12px }
 }
 @media (max-height: 550px) { .tools { position: static } }

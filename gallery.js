@@ -115,7 +115,7 @@ for (const id of ["tiles", "rows"]) {
 }
 filter();
 
-const details = $("details"), zoom = $("zoom"), guide = $("guide");
+const details = $("details"), zoom = $("zoom"), guide = $("guide"), kit = $("kit");
 let active, sceneIndex, openedHash;
 function showScene(n) {
   const scenes = active.scenes;
@@ -151,6 +151,14 @@ function showGame() {
   const selected = location.hash.slice(1).toUpperCase();
   const game = bySerial.get(selected);
   if (zoom.open) zoom.close();
+  if (selected === "PANEL-KIT") {
+    details.close();
+    guide.close();
+    kit.showModal();
+    kit.scrollTop = 0;
+    return;
+  }
+  kit.close();
   if (!game) {
     details.close();
     return;
@@ -179,7 +187,7 @@ function showGame() {
   details.scrollTop = 0;
 }
 
-for (const dialog of [guide, details, zoom]) {
+for (const dialog of [guide, kit, details, zoom]) {
   dialog.querySelector(".dismiss").onclick = () => dialog.close();
   dialog.addEventListener("click", event => {
     if (event.target === dialog) dialog.close();
@@ -191,10 +199,15 @@ details.addEventListener("close", () => {
   }
 });
 $("help").onclick = () => guide.showModal();
+kit.addEventListener("close", () => {
+  if (location.hash.toLowerCase() === "#panel-kit" && !kit.open) {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+});
 $("source").href = "https://github.com/ARMSX2/ARMSX2/tree/" + revision;
 window.addEventListener("hashchange", showGame);
 document.addEventListener("keydown", event => {
-  if (event.altKey || event.ctrlKey || event.metaKey || zoom.open || guide.open) return;
+  if (event.altKey || event.ctrlKey || event.metaKey || zoom.open || guide.open || kit.open) return;
   if (details.open) {
     if (event.key === "ArrowRight") showScene(sceneIndex + 1);
     if (event.key === "ArrowLeft") showScene(sceneIndex - 1);
