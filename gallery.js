@@ -52,7 +52,7 @@ function card(game, discs) {
   const image = new Image(480, 360);
   image.loading = "lazy";
   image.alt = "";
-  image.src = "media/" + game.id + ".webp";
+  image.src = "media/" + game.id + ".webp?v=" + game.scenes[0].id;
   const preview = document.createElement("div");
   preview.className = "preview";
   preview.append(image);
