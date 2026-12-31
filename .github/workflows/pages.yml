@@ -21,8 +21,8 @@ jobs:
           persist-credentials: false
       - name: Assemble the static site
         run: |
-          curl -fsSL --retry 3 https://github.com/ARMSX2/dual-screen/releases/download/pages-2026-12-28-2/dual-screen.zip -o site.zip
-          echo "78c9a85e1235467f40d9c6966b71e3d5d5e61d2c4feac37dfb2d4ddd85a2b5f7  site.zip" | sha256sum -c -
+          curl -fsSL --retry 3 https://github.com/ARMSX2/dual-screen/releases/download/pages-2026-12-31/dual-screen.zip -o site.zip
+          echo "6b9554a6368694b4209138cda17d48df39e998902469e7febbb6a538b9e28797  site.zip" | sha256sum -c -
           unzip -q site.zip 'media/*.webp' icon.webp Inter-Variable.ttf Inter-OFL.txt -d _site
           cp index.html style.css gallery.js catalog.js _site/
           bash package-kit.sh _site/armsx2-panel-kit.zip

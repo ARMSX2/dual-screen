@@ -11,6 +11,9 @@ const aliases = {
   metal: "MGS3", mgs2: "MGS2", mgs2s: "MGS2", ffx: "FFX FF10 Final Fantasy 10",
   dragon: "DQ8 Dragon Quest 8", god1: "GOW", god: "GOW2 God of War 2",
   p4: "Shin Megami Tensei Persona 4", dds2: "Shin Megami Tensei Digital Devil Saga 2",
+  dc2: "Dark Chronicle", nocturne: "SMT3 SMT III SMT Nocturne", p3fes: "P3 FES SMT",
+  xeno3: "Xenosaga 3 XS3", izjs: "FFXII FF12 Final Fantasy 12", ffx2: "FF10-2 Final Fantasy 10-2",
+  jak: "Jak 1 Jak & Daxter", mssaga: "Gundam", outrun: "Out Run C2C",
   ug1: "NFSU", ug2: "NFSU2", mw: "NFSMW", carbon: "NFSC", re4: "RE4",
   kh: "KH", kh2: "KH2 Kingdom Hearts 2", driv3r: "Driver 3", ratchet: "Ratchet and Clank 3",
   tenkaichi3: "DBZ BT3 DBZBT3", budokai3: "DBZ B3 DBZB3", tekkentag: "TTT", tekken4j: "TK4",
@@ -163,7 +166,8 @@ function showGame() {
     details.close();
     return;
   }
-  active = game;
+  const release = build.value === "release";
+  active = {...game, scenes: game.scenes.filter(shot => release ? !shot.later : !shot.legacy)};
   openedHash = location.hash;
   $("category").textContent = game.genre;
   $("name").textContent = game.title;
@@ -181,7 +185,7 @@ function showGame() {
       $("discs").append(row);
     }
   }
-  const original = build.value === "release" ? game.scenes.findIndex(s => !s.preview) : 0;
+  const original = release ? active.scenes.findIndex(s => !s.preview) : 0;
   showScene(Math.max(0, original));
   details.showModal();
   details.scrollTop = 0;
