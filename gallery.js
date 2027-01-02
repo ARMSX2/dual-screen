@@ -14,6 +14,7 @@ const aliases = {
   dc2: "Dark Chronicle", nocturne: "SMT3 SMT III SMT Nocturne", p3fes: "P3 FES SMT",
   xeno3: "Xenosaga 3 XS3", izjs: "FFXII FF12 Final Fantasy 12", ffx2: "FF10-2 Final Fantasy 10-2",
   jak: "Jak 1 Jak & Daxter", mssaga: "Gundam", outrun: "Out Run C2C",
+  infection: "Dot Hack Part 1 Infection Dot Hack Infection",
   ug1: "NFSU", ug2: "NFSU2", mw: "NFSMW", carbon: "NFSC", re4: "RE4",
   kh: "KH", kh2: "KH2 Kingdom Hearts 2", driv3r: "Driver 3", ratchet: "Ratchet and Clank 3",
   tenkaichi3: "DBZ BT3 DBZBT3", budokai3: "DBZ B3 DBZB3", tekkentag: "TTT", tekken4j: "TK4",
